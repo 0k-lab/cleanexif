@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Inspect and remove EXIF, XMP, IPTC, PNG text, C2PA, comments, and AI metadata locally in your browser. No uploads, backend, analytics, or tracking."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="application-name" content="CleanExif" />
+    <meta name="theme-color" content="#1d6f73" />
+    <link rel="canonical" href="https://kricha.github.io/cleanexif/" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CleanExif" />
+    <meta property="og:url" content="https://kricha.github.io/cleanexif/" />
+    <meta
+      property="og:title"
+      content="CleanExif - Private Image Metadata Cleaner"
+    />
+    <meta
+      property="og:description"
+      content="Inspect and remove image metadata entirely in the browser. Clean EXIF, XMP, IPTC, PNG text, C2PA, comments, and AI-generation metadata without uploads."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="CleanExif - Private Image Metadata Cleaner"
+    />
+    <meta
+      name="twitter:description"
+      content="Browser-only image metadata inspection and cleaning for EXIF, XMP, IPTC, PNG text, C2PA, comments, and AI metadata."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://kricha.github.io/cleanexif/#app",
+            "name": "CleanExif",
+            "url": "https://kricha.github.io/cleanexif/",
+            "description": "CleanExif is a private browser-only image metadata inspector and cleaner for EXIF, XMP, IPTC, PNG text, C2PA, comments, and AI-generation metadata.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any modern browser",
+            "browserRequirements": "Requires JavaScript, File API, Canvas API, and Blob downloads.",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Inspect image metadata locally in the browser",
+              "Read EXIF, XMP, IPTC, PNG text, C2PA, comments, and AI-generation metadata where browser parsers can access it",
+              "Remove metadata from PNG, JPEG, and WebP without re-encoding when possible",
+              "Confirm cleaned files with a before and after metadata check",
+              "Download individual cleaned files or a ZIP batch"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://kricha.github.io/cleanexif/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are images uploaded to CleanExif?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. CleanExif runs in the browser and does not upload images to a backend, analytics service, or tracking endpoint."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What metadata can CleanExif inspect?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CleanExif inspects readable EXIF, XMP, IPTC, JPEG comments, PNG text, C2PA/JUMBF, and common AI-generation fields such as prompt, workflow, model, software, and provenance tags."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does removing metadata change image quality?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For PNG, JPEG, and WebP, CleanExif removes metadata containers without re-encoding when possible, preserving original quality and compression. If browser canvas fallback is required, file size, format, or animation may change."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can CleanExif clean multiple images at once?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. CleanExif supports drag-and-drop batch selection, individual cleaned downloads, and ZIP downloads for multiple cleaned images."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <title>CleanExif - Private Image Metadata Cleaner</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Local browser tool</p>
+            <h1>CleanExif</h1>
+          </div>
+        </div>
+        <p class="privacy-note">
+          <span aria-hidden="true"></span>
+          Everything happens in your browser.
+        </p>
+      </header>
+
+      <main>
+        <section class="tool-grid" aria-label="Image metadata cleaner">
+          <div
+            id="dropZone"
+            class="drop-zone"
+            tabindex="0"
+            role="button"
+            aria-label="Choose images or drop them here"
+          >
+            <input id="fileInput" type="file" accept="image/*" multiple />
+            <div class="drop-zone__body">
+              <span class="drop-zone__icon" aria-hidden="true"></span>
+              <div>
+                <strong>Drop images here</strong>
+                <span>or browse files to inspect and clean them locally</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="preserve-panel" aria-label="Cleaned download behavior">
+            <h2>Preserves pixels first</h2>
+            <p>
+              Cleaned downloads remove metadata containers without re-encoding
+              PNG, JPEG, and WebP when possible, so the original quality and
+              compression are kept.
+            </p>
+            <p class="warning">
+              If a format cannot be stripped safely in bytes, the browser falls
+              back to canvas export. That fallback can change file size, format,
+              or animation.
+            </p>
+          </aside>
+        </section>
+
+        <section class="actions-bar" aria-label="Batch actions">
+          <div class="search-wrap">
+            <label for="metadataSearch">Search metadata</label>
+            <input
+              id="metadataSearch"
+              type="search"
+              placeholder="Tag, value, XMP, prompt, software..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="batch-actions">
+            <button id="cleanAllButton" class="button button--primary" disabled>
+              Download cleaned
+            </button>
+          </div>
+        </section>
+
+        <section id="emptyState" class="empty-state" aria-live="polite">
+          <strong>No images selected</strong>
+          <span
+            >JPEG, PNG, WebP, GIF, and other browser-decodable images can be
+            inspected.</span
+          >
+        </section>
+
+        <section id="imageList" class="image-list" aria-live="polite"></section>
+
+        <section class="answer-content" aria-labelledby="about-cleanexif">
+          <div class="answer-content__intro">
+            <p class="eyebrow">Private metadata cleaner</p>
+            <h2 id="about-cleanexif">
+              Inspect and remove image metadata without uploading files
+            </h2>
+            <p>
+              CleanExif is a static browser tool for checking image metadata
+              before sharing files. It reads readable EXIF, XMP, IPTC, JPEG
+              comments, PNG text, C2PA/JUMBF, and common AI-generation metadata
+              when those fields are available to browser parsers.
+            </p>
+          </div>
+
+          <div class="answer-grid">
+            <article>
+              <h3>Local by design</h3>
+              <p>
+                Images stay on this device. The app has no backend, upload
+                endpoint, analytics script, tracking pixel, or remote metadata
+                service.
+              </p>
+            </article>
+            <article>
+              <h3>AI metadata aware</h3>
+              <p>
+                The metadata table highlights common prompt, workflow, model,
+                software, Content Credentials, and provenance fields used by
+                AI-image tools.
+              </p>
+            </article>
+            <article>
+              <h3>Quality-preserving first</h3>
+              <p>
+                PNG, JPEG, and WebP cleaning removes metadata containers without
+                re-encoding when possible, preserving the original compression
+                and pixel data.
+              </p>
+            </article>
+          </div>
+
+          <div id="faq" class="faq-block" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">CleanExif FAQ</h2>
+            <details>
+              <summary>Are images uploaded to CleanExif?</summary>
+              <p>
+                No. CleanExif runs in the browser and does not upload images to
+                a backend, analytics service, or tracking endpoint.
+              </p>
+            </details>
+            <details>
+              <summary>What metadata can CleanExif inspect?</summary>
+              <p>
+                CleanExif inspects readable EXIF, XMP, IPTC, JPEG comments, PNG
+                text, C2PA/JUMBF, and common AI-generation fields such as
+                prompt, workflow, model, software, and provenance tags.
+              </p>
+            </details>
+            <details>
+              <summary>Does removing metadata change image quality?</summary>
+              <p>
+                For PNG, JPEG, and WebP, CleanExif removes metadata containers
+                without re-encoding when possible, preserving original quality
+                and compression. If browser canvas fallback is required, file
+                size, format, or animation may change.
+              </p>
+            </details>
+            <details>
+              <summary>Can CleanExif clean multiple images at once?</summary>
+              <p>
+                Yes. CleanExif supports drag-and-drop batch selection,
+                individual cleaned downloads, and ZIP downloads for multiple
+                cleaned images.
+              </p>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

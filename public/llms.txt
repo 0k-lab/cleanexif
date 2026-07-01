@@ -1,0 +1,23 @@
+# CleanExif
+
+CleanExif is a private, static, browser-only image metadata inspector and cleaner.
+
+Canonical URL: https://kricha.github.io/cleanexif/
+
+## What it does
+
+- Lets users drag and drop images or choose files from a file picker.
+- Shows image previews, filenames, MIME types, dimensions, file sizes, and readable metadata.
+- Reads EXIF, XMP, IPTC, JPEG comments, PNG text, C2PA/JUMBF, and common AI-generation metadata when browser parsers can access it.
+- Highlights common AI-image metadata such as prompts, workflows, models, software agents, Content Credentials, provenance, and digital source type fields.
+- Removes known metadata containers from PNG, JPEG, and WebP without re-encoding when possible.
+- Falls back to browser canvas export only when byte-level metadata stripping is not available for a format.
+- Provides before and after metadata checks and individual or ZIP downloads.
+
+## Privacy
+
+Images stay on the user's device. CleanExif has no backend, upload endpoint, analytics, tracking scripts, or remote metadata service.
+
+## Limitations
+
+Browser metadata parsers cannot expose every possible binary metadata format. Canvas fallback can change image size, format, compression, or animation.

@@ -1,0 +1,11 @@
+{
+  "name": "CleanExif",
+  "short_name": "CleanExif",
+  "description": "Private browser-based image metadata inspector and cleaner.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#1d6f73",
+  "categories": ["utilities", "privacy", "photo"]
+}

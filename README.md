@@ -2,6 +2,8 @@
 
 CleanExif is a static browser-only image metadata inspector and cleaner. It reads EXIF, XMP, IPTC, comments, PNG text metadata, and PNG C2PA/JUMBF Content Credentials where the browser libraries can access them, then creates cleaned downloadable images in the browser.
 
+Live app: https://kricha.github.io/cleanexif/
+
 No backend is required. Images stay local in the browser and are never uploaded by this app.
 
 ## Features

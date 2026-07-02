@@ -291,7 +291,7 @@ async function reencodeImage(item) {
 }
 
 function render() {
-  const items = Array.from(state.items.values());
+  const items = Array.from(state.items.values()).reverse();
   const cleanableItems = items.filter(canClean);
   const isBusy = Boolean(state.batchBusy);
   const batchSuffix = cleanableItems.length > 1 ? ' ZIP' : '';

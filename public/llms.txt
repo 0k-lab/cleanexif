@@ -2,7 +2,7 @@
 
 CleanExif is a private, static, browser-only image metadata inspector and cleaner.
 
-Canonical URL: https://kricha.github.io/cleanexif/
+Canonical URL: https://0k-lab.github.io/cleanexif/
 
 ## What it does
 

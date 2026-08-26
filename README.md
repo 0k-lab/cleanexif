@@ -2,7 +2,7 @@
 
 CleanExif is a static browser-only image metadata inspector and cleaner. It reads EXIF, XMP, IPTC, comments, PNG text metadata, and PNG C2PA/JUMBF Content Credentials where the browser libraries can access them, then creates cleaned downloadable images in the browser.
 
-Live app: https://kricha.github.io/cleanexif/
+Live app: https://0k-lab.github.io/cleanexif/
 
 No backend is required. Images stay local in the browser and are never uploaded by this app.
 
@@ -98,12 +98,12 @@ npm run preview
 
 ## GitHub Pages Deployment
 
-This project includes `.github/workflows/deploy-pages.yml`, which builds and deploys `dist/` to GitHub Pages on pushes to `main`.
+This project includes `.github/workflows/deploy-pages.yml`, which builds pull requests and deploys `dist/` to GitHub Pages on pushes to `main`.
 
 1. Push the repository to GitHub.
 2. In GitHub, open **Settings > Pages**.
 3. Set **Build and deployment** to **GitHub Actions**.
-4. Push to `main` or run the workflow manually.
+4. Push to `main`.
 
 The workflow sets Vite's `BASE_PATH` to `/${{ github.event.repository.name }}/`, so the app works when hosted from a GitHub Pages project subpath such as `https://USER.github.io/REPOSITORY/`.
 
@@ -113,7 +113,7 @@ For local builds, `vite.config.js` uses `./` as the default base path so the gen
 
 The app includes a descriptive title and meta description, canonical URL, Open Graph and Twitter summary tags, JSON-LD for the web app and FAQ content, `robots.txt`, `sitemap.xml`, `site.webmanifest`, and `llms.txt`.
 
-The current canonical and sitemap URL is `https://kricha.github.io/cleanexif/`. If you deploy under a different GitHub owner, repository name, or custom domain, update this URL in:
+The current canonical and sitemap URL is `https://0k-lab.github.io/cleanexif/`. If you deploy under a different GitHub owner, repository name, or custom domain, update this URL in:
 
 - `index.html`
 - `public/robots.txt`
